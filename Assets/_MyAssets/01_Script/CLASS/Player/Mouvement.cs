@@ -7,6 +7,8 @@ public class Mouvement : MonoBehaviour
     [SerializeField] float _speed = 5.0f;
     private Rigidbody _rb;
     private Vector3 _mouvementDirection = Vector3.zero;
+
+    [SerializeField] private FieldOfView _reprFov;
     
     private void Awake()
     {
@@ -23,5 +25,6 @@ public class Mouvement : MonoBehaviour
     private void FixedUpdate()
     {
         _rb.MovePosition(_rb.position + _mouvementDirection * _speed * Time.fixedDeltaTime);
+        _reprFov.SetOrigin(transform.position);
     }
 }

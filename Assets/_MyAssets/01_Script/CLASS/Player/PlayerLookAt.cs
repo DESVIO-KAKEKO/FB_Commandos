@@ -9,6 +9,8 @@ public class PlayerLookAt : MonoBehaviour
     private InputSystem_Actions _input;
 
     private bool _usingGamepad = false;
+    
+    [SerializeField] private FieldOfView _reprFov;
 
     private void Awake()
     {
@@ -63,5 +65,6 @@ public class PlayerLookAt : MonoBehaviour
 
         float angle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0f, angle, 0f);
+        _reprFov.SetAimDirection(direction);
     }
 }

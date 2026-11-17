@@ -14,8 +14,6 @@ public class GameManager : MonoBehaviour
     public GameState currentState;
     public GameState requestedState;
 
-    public UnityEvent PlayerDetected;
-
     private void Awake()
     {
         currentState = GameState.Playing;
