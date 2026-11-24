@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class GuardPatrolState : GuardBaseState
 {
-    float timer = .0f;
     public GuardPatrolState(GuardController guard) : base(guard) { }
     
     public override void Enter()
@@ -19,20 +18,13 @@ public class GuardPatrolState : GuardBaseState
         }
         if (Guard.HasReachedCurrentDestination())
         {
-            if (timer >= Guard.WaypointWaitTime)
-            {
-                timer = .0f;
-                Guard.AdvanceToNextWaypoint();
-                Guard.MoveTo(Guard.GetCurrentWaypoint().position); 
-            }
-            else timer += Time.deltaTime;
+            Guard.AdvanceToNextWaypoint();
+            Guard.SwitchToObserve();
         }
     }
 
     public override void Exit()
     {
         Guard.StopMoving();
-        timer = .0f;
     }
-
 }

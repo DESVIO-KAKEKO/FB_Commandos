@@ -16,7 +16,7 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        currentState = GameState.Playing;
+        currentState = GameState.StartMenu;
     }
 
     private void CheckObjective()

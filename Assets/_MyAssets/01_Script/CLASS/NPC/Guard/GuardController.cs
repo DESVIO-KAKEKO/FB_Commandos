@@ -66,6 +66,7 @@ public class GuardController : MonoBehaviour
     private GuardPatrolState patrolState;
     private GuardAlertState alertState;
     private GuardShootingState shootingState;
+    private GuardObserveState observeState;
 
     // Propriété de lecture publique pour l'outillage de débug (GuardDebugger)
     public string CurrentStateName => stateMachine != null && stateMachine.CurrentState != null 
@@ -82,6 +83,7 @@ public class GuardController : MonoBehaviour
         patrolState = new GuardPatrolState(this);
         alertState = new GuardAlertState(this);
         shootingState = new GuardShootingState(this);
+        observeState = new GuardObserveState(this);
     }
 
     private void Start()
@@ -106,6 +108,7 @@ public class GuardController : MonoBehaviour
     public void SwitchToPatrol()   => stateMachine.ChangeState(patrolState);
     public void SwitchToAlert()    => stateMachine.ChangeState(alertState);
     public void SwitchToShooting() => stateMachine.ChangeState(shootingState);
+    public void SwitchToObserve() => stateMachine.ChangeState(observeState);
 
     #endregion
 

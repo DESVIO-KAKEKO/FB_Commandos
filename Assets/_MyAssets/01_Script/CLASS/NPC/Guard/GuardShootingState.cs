@@ -2,9 +2,8 @@ using UnityEngine;
 
 public class GuardShootingState : GuardBaseState
 {
-    public GuardShootingState(GuardController guard) : base(guard)
-    {
-    }
+    float timer = .0f;
+    public GuardShootingState(GuardController guard) : base(guard) { }
 
     public override void Enter()
     {
@@ -18,6 +17,10 @@ public class GuardShootingState : GuardBaseState
             if (Guard.CanSeeTarget())
             {
                 Guard.FaceTarget();
+                if (timer >= 3f)
+                {
+                }
+                else timer += Time.deltaTime;
             }
             else Guard.SwitchToPatrol();
         }
