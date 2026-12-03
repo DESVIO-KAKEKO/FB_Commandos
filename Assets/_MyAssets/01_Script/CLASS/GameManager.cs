@@ -35,4 +35,13 @@ public class GameManager : MonoBehaviour
     {
         _lvlEnd.ExtractionReached.RemoveListener(CheckObjective);
     }
+
+    public bool IsPlaying()
+    {
+        return currentState == GameState.Playing;
+    }
+    public void StartGame()
+    {
+        currentState = GameState.Playing;
+    }
 }

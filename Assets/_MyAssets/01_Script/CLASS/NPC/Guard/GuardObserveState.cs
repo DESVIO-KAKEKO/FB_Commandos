@@ -8,6 +8,7 @@ public class GuardObserveState : GuardBaseState
     
     public override void Enter()
     {
+        Guard.FovLight.color = Guard.BaseLightColor;
     }
 
     public override void Tick()

@@ -51,6 +51,12 @@ public class GuardController : MonoBehaviour
     [Tooltip("Temps pendant lequel le garde cherche la cible après l'avoir perdue de vue.")]
     [SerializeField] private float memoryDuration = 3.0f;
 
+    [Header("Retour de detection")]
+    [Tooltip("Changements visuels lors de la détection")]
+    [SerializeField] private Light fovLight;
+    [SerializeField] private Color baseLightColor;
+    [SerializeField] private Color alertLightColor;
+
     [Header("Événements de Combat")]
     [Tooltip("Événement déclenché à chaque coup de feu (brancher VFX/SFX/Dégâts).")]
     public UnityEvent onShoot;
@@ -229,6 +235,9 @@ public class GuardController : MonoBehaviour
 
     #region Getters de configuration (Utilisés par les états)
 
+    public Light FovLight => fovLight;
+    public Color BaseLightColor => baseLightColor;
+    public Color AlertLightColor => alertLightColor;
     public Transform Target => target;
     public Vector3 LastKnownPosition => lastKnownPosition;
     public float WaypointWaitTime => waypointWaitTime;
