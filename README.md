@@ -1,80 +1,220 @@
-Felix Balasakis - COMMANDOS
+<div align="center">
 
 
 
-Made using unity version 6000.6.5f1
+\# COMMANDOS
 
 
 
-Project content :
+\*\*A top-down game made with Unity version 6000.6.5f1\*\*
 
 
 
-\-Controls and camera
-
-Top view mouvement, with ZQSD, ARROWS or CONTROLLER
-
-Player doesnt walk through Walls and cant leave playable zone
-
-Camera follow player
+\*\*Author:\*\* Felix Balasakis
 
 
 
-\-Vision, raycast and gizmos
-
-Direction vector
-
-Angle field with Vector3.Dot
-
-Physics.Raycast used with mask to detect obstacles
-
-Gizmos visible in viewport
+</div>
 
 
 
-\-Navigation, patrol
-
-Baked Navmesh
-
-Navmesh agent used to move Guard
-
-Guard patrol between multiple points
+\---
 
 
 
-\-Interractions, invetory/lock
-
-Define IInteractible interface
-
-Give at least 2 different interactions
-
-Iteraction locked by other prerequisites
+\##  Table of Contents
 
 
 
-\-Finished State Machine
+\- \[Controls \& Camera](#-controls--camera)
 
-Four state for Guard, patrol, alert, observe and shooting
+\- \[Vision, Raycast \& Gizmos](#️-vision-raycast--gizmos)
 
-State change with player detection and if Guard forget the target
+\- \[Navigation \& Patrol](#-navigation--patrol)
 
-Visuals feedback with light color
+\- \[Interactions, Inventory \& Locks](#-interactions-inventory--locks)
 
+\- \[Finite State Machine](#-finite-state-machine)
 
+\- \[Game Loop](#-game-loop)
 
-\-Gameloop
+\- \[UI](#️-ui)
 
-Defeat when player is touched by a guard
-
-Victory when extraction point reached
-
-Defeat and Victory screen
-
-replay button
+\- \[Tech Stack](#️-tech-stack)
 
 
 
-\-UI
+\---
 
-Menus
+
+
+\## Controls \& Camera
+
+
+
+Top-down movement, playable with keyboard or gamepad.
+
+
+
+| Input | Action |
+
+|:------|:-------|
+
+| `Z` `Q` `S` `D` | Move (AZERTY layout) |
+
+| `↑` `←` `↓` `→` | Move (arrow keys) |
+
+| Left stick | Move (controller) |
+
+
+
+\*\*Features\*\*
+
+
+
+\-  Top-view movement
+
+\-  The player \*\*cannot walk through walls\*\*
+
+\-  The player \*\*cannot leave the playable zone\*\*
+
+\-  The camera \*\*follows the player\*\*
+
+
+
+\---
+
+
+
+\##  Vision, Raycast \& Gizmos
+
+
+
+How the guard sees the player:
+
+
+
+| Step | Technique |
+
+|:-----|:----------|
+
+| \*\*Direction\*\* | Direction vector from the guard to the target |
+
+|  \*\*Field of view\*\* | Angle check using `Vector3.Dot` |
+
+|  \*\*Line of sight\*\* | `Physics.Raycast` with a \*\*layer mask\*\* to detect obstacles |
+
+|  \*\*Debug\*\* | \*\*Gizmos\*\* visible in the Scene viewport |
+
+
+
+>  A target is only detected if it is \*\*inside the view angle\*\* \*and\* there is \*\*no obstacle\*\* between the guard and the player.
+
+
+
+\---
+
+
+
+\##  Navigation \& Patrol
+
+
+
+\-  \*\*Baked NavMesh\*\* covering the level
+
+\-  \*\*NavMeshAgent\*\* used to move the guard
+
+\-  The guard \*\*patrols between multiple waypoints\*\*
+
+
+
+\---
+
+
+
+\##  Interactions, Inventory \& Locks
+
+
+
+\-  Custom \*\*`IInteractible`\*\* interface
+
+\-  \*\*At least 2 different interactions\*\* implemented
+
+\-  Interactions can be \*\*locked behind prerequisites\*\* (inventory / key system)
+
+
+
+\---
+
+
+
+\##  Finite State Machine
+
+
+
+The guard is driven by a \*\*4-state machine\*\*:
+
+
+
+| State | Behaviour |
+
+|:------|:----------|
+
+|  \*\*Patrol\*\* | Walks between waypoints |
+
+|  \*\*Alert\*\* | Has noticed the player |
+
+|  \*\*Observe\*\* | Searches around after losing the target |
+
+|  \*\*Shooting\*\* | Attacks the player |
+
+
+
+\-  State changes depend on \*\*player detection\*\* and on whether the guard \*\*forgets the target\*\*
+
+\-  \*\*Visual feedback\*\* through the \*\*light color\*\* of the guard
+
+
+
+\---
+
+
+
+\##  Game Loop
+
+
+
+
+
+
+
+Player touched by a guard  \*\*Defeat\*\*
+
+Extraction point reached  \*\*Victory\*\*
+
+
+
+
+
+\---
+
+
+
+\##  UI
+
+
+
+\-  Menus
+
+\-  \*\*Defeat\*\* and \*\*Victory\*\* screens
+
+\-  \*\*Replay\*\* button
+
+
+
+\---
+
+
+
+
 
