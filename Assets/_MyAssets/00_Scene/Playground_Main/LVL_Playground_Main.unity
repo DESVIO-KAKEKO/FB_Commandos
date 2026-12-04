@@ -6296,6 +6296,18 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 688687342}
+    - target: {fileID: 4519252533943302263, guid: e39ea99c198c96e439da527411d89f18, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1172138517}
+    - target: {fileID: 4519252533943302263, guid: e39ea99c198c96e439da527411d89f18, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1897292339}
+    - target: {fileID: 4519252533943302263, guid: e39ea99c198c96e439da527411d89f18, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Defeat
+      objectReference: {fileID: 0}
     - target: {fileID: 7062442269962411378, guid: e39ea99c198c96e439da527411d89f18, type: 3}
       propertyPath: m_LocalPosition.x
       value: 21.68
@@ -7401,6 +7413,18 @@ PrefabInstance:
       propertyPath: 'patrolWaypoints.Array.data[1]'
       value: 
       objectReference: {fileID: 1574728120}
+    - target: {fileID: 4519252533943302263, guid: e39ea99c198c96e439da527411d89f18, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1172138517}
+    - target: {fileID: 4519252533943302263, guid: e39ea99c198c96e439da527411d89f18, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1897292339}
+    - target: {fileID: 4519252533943302263, guid: e39ea99c198c96e439da527411d89f18, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Defeat
+      objectReference: {fileID: 0}
     - target: {fileID: 7062442269962411378, guid: e39ea99c198c96e439da527411d89f18, type: 3}
       propertyPath: m_LocalPosition.x
       value: -22.15
@@ -9382,6 +9406,18 @@ PrefabInstance:
     - target: {fileID: 4519252533943302263, guid: e39ea99c198c96e439da527411d89f18, type: 3}
       propertyPath: patrolWaypoints.Array.size
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4519252533943302263, guid: e39ea99c198c96e439da527411d89f18, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1172138517}
+    - target: {fileID: 4519252533943302263, guid: e39ea99c198c96e439da527411d89f18, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1897292339}
+    - target: {fileID: 4519252533943302263, guid: e39ea99c198c96e439da527411d89f18, type: 3}
+      propertyPath: onShoot.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Defeat
       objectReference: {fileID: 0}
     - target: {fileID: 7062442269962411378, guid: e39ea99c198c96e439da527411d89f18, type: 3}
       propertyPath: m_LocalPosition.x
