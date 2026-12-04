@@ -2,15 +2,15 @@
 
 
 
-\# COMMANDOS
+\ COMMANDOS
 
 
 
-\*\*A top-down game made with Unity version 6000.6.5f1\*\*
+\A top-down game made with Unity version 6000.6.5f1\
 
 
 
-\*\*Author:\*\* Felix Balasakis
+\Author:\ Felix Balasakis
 
 
 
@@ -22,33 +22,7 @@
 
 
 
-\##  Table of Contents
-
-
-
-\- \[Controls \& Camera](#-controls--camera)
-
-\- \[Vision, Raycast \& Gizmos](#️-vision-raycast--gizmos)
-
-\- \[Navigation \& Patrol](#-navigation--patrol)
-
-\- \[Interactions, Inventory \& Locks](#-interactions-inventory--locks)
-
-\- \[Finite State Machine](#-finite-state-machine)
-
-\- \[Game Loop](#-game-loop)
-
-\- \[UI](#️-ui)
-
-\- \[Tech Stack](#️-tech-stack)
-
-
-
-\---
-
-
-
-\## Controls \& Camera
+\Controls \& Camera
 
 
 
@@ -58,8 +32,6 @@ Top-down movement, playable with keyboard or gamepad.
 
 | Input | Action |
 
-|:------|:-------|
-
 | `Z` `Q` `S` `D` | Move (AZERTY layout) |
 
 | `↑` `←` `↓` `→` | Move (arrow keys) |
@@ -68,17 +40,17 @@ Top-down movement, playable with keyboard or gamepad.
 
 
 
-\*\*Features\*\*
+\Features\
 
 
 
 \-  Top-view movement
 
-\-  The player \*\*cannot walk through walls\*\*
+\-  The player \cannot walk through walls\
 
-\-  The player \*\*cannot leave the playable zone\*\*
+\-  The player \cannot leave the playable zone\
 
-\-  The camera \*\*follows the player\*\*
+\-  The camera \follows the player\
 
 
 
@@ -86,7 +58,7 @@ Top-down movement, playable with keyboard or gamepad.
 
 
 
-\##  Vision, Raycast \& Gizmos
+\  Vision, Raycast \& Gizmos
 
 
 
@@ -96,19 +68,17 @@ How the guard sees the player:
 
 | Step | Technique |
 
-|:-----|:----------|
+| \Direction\ | Direction vector from the guard to the target |
 
-| \*\*Direction\*\* | Direction vector from the guard to the target |
+|  \Field of view\ | Angle check using `Vector3.Dot` |
 
-|  \*\*Field of view\*\* | Angle check using `Vector3.Dot` |
+|  \Line of sight\ | `Physics.Raycast` with a \layer mask\ to detect obstacles |
 
-|  \*\*Line of sight\*\* | `Physics.Raycast` with a \*\*layer mask\*\* to detect obstacles |
-
-|  \*\*Debug\*\* | \*\*Gizmos\*\* visible in the Scene viewport |
+|  \Debug\ | \Gizmos\ visible in the Scene viewport |
 
 
 
->  A target is only detected if it is \*\*inside the view angle\*\* \*and\* there is \*\*no obstacle\*\* between the guard and the player.
+>  A target is only detected if it is \inside the view angle and there is no obstacle between the guard and the player.
 
 
 
@@ -116,31 +86,15 @@ How the guard sees the player:
 
 
 
-\##  Navigation \& Patrol
+\  Navigation & Patrol
 
 
 
-\-  \*\*Baked NavMesh\*\* covering the level
+\-  Baked NavMesh covering the level
 
-\-  \*\*NavMeshAgent\*\* used to move the guard
+\-  NavMeshAgent used to move the guard
 
-\-  The guard \*\*patrols between multiple waypoints\*\*
-
-
-
-\---
-
-
-
-\##  Interactions, Inventory \& Locks
-
-
-
-\-  Custom \*\*`IInteractible`\*\* interface
-
-\-  \*\*At least 2 different interactions\*\* implemented
-
-\-  Interactions can be \*\*locked behind prerequisites\*\* (inventory / key system)
+\-  The guard patrols between multiple waypoints
 
 
 
@@ -148,31 +102,45 @@ How the guard sees the player:
 
 
 
-\##  Finite State Machine
+\  Interactions, Inventory & Locks
 
 
 
-The guard is driven by a \*\*4-state machine\*\*:
+\-  Custom IInteractible interface
+
+\-  At least 2 different interactions implemented
+
+\-  Interactions can be locked behind prerequisites (inventory / key system)
+
+
+
+\---
+
+
+
+\ Finite State Machine
+
+
+
+The guard is driven by a 4-state machine:
 
 
 
 | State | Behaviour |
 
-|:------|:----------|
+|  Patrol | Walks between waypoints |
 
-|  \*\*Patrol\*\* | Walks between waypoints |
+|  Alert | Has noticed the player |
 
-|  \*\*Alert\*\* | Has noticed the player |
+|  Observe | Searches around after losing the target |
 
-|  \*\*Observe\*\* | Searches around after losing the target |
-
-|  \*\*Shooting\*\* | Attacks the player |
+|  Shooting | Attacks the player |
 
 
 
-\-  State changes depend on \*\*player detection\*\* and on whether the guard \*\*forgets the target\*\*
+\-  State changes depend on player detection and on whether the guard forgets the target
 
-\-  \*\*Visual feedback\*\* through the \*\*light color\*\* of the guard
+\-  Visual feedback through the light color of the guard
 
 
 
@@ -180,7 +148,7 @@ The guard is driven by a \*\*4-state machine\*\*:
 
 
 
-\##  Game Loop
+\  Game Loop
 
 
 
@@ -188,9 +156,9 @@ The guard is driven by a \*\*4-state machine\*\*:
 
 
 
-Player touched by a guard  \*\*Defeat\*\*
+Player touched by a guard  Defeat
 
-Extraction point reached  \*\*Victory\*\*
+Extraction point reached  Victory
 
 
 
@@ -200,15 +168,15 @@ Extraction point reached  \*\*Victory\*\*
 
 
 
-\##  UI
+\  UI
 
 
 
 \-  Menus
 
-\-  \*\*Defeat\*\* and \*\*Victory\*\* screens
+\-  Defeat and Victory screens
 
-\-  \*\*Replay\*\* button
+\-  Replay button
 
 
 
