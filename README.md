@@ -6,7 +6,7 @@ Made using unity version 6000.6.5f1
 
 
 
-Project content : 
+Project content :
 
 
 
@@ -77,8 +77,4 @@ replay button
 \-UI
 
 Menus
-
-
-
-
 
