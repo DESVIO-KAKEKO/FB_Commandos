@@ -9,7 +9,7 @@ public class MatLamp : MonoBehaviour, IInteractible
     [SerializeField]private Material _onMat;
     [SerializeField]private Material _offMat;
 
-    [SerializeField]GameObject _enableEnd;
+    [SerializeField]private Behaviour _lockedInteraction;
 
     private void Awake()
     {
@@ -19,7 +19,7 @@ public class MatLamp : MonoBehaviour, IInteractible
         if (_isOn) _renderer.material = _onMat;
         else _renderer.material = _offMat;
         
-        _enableEnd.SetActive(false);
+        _lockedInteraction.enabled = false;
     }
 
     public bool CanInteract(GameObject interactor)
@@ -34,7 +34,7 @@ public class MatLamp : MonoBehaviour, IInteractible
         if (_isOn)
         { 
             _renderer.material = _onMat;
-            _enableEnd.SetActive(true);
+            _lockedInteraction.enabled = true;
         }
         else _renderer.material = _offMat;
     }
