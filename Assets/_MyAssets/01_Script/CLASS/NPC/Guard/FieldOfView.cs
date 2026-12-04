@@ -6,16 +6,18 @@ public class FieldOfView : MonoBehaviour
 {
     [SerializeField] private LayerMask _mask;
     private Mesh _mesh;
+    private MeshRenderer _renderer;
     private Vector3 _origin = Vector3.zero;
     private float _startingAngle = 0f;
     private float _fov = 90f;
     private float _viewDistance = 10f;
-    private int _raycount = 50;
+    [SerializeField]private int _raycount = 50;
 
     private void Start()
     {
         _mesh = new Mesh();
         GetComponent<MeshFilter>().mesh = _mesh;
+        _renderer = GetComponent<MeshRenderer>();
     }
 
     private void LateUpdate()
@@ -27,7 +29,7 @@ public class FieldOfView : MonoBehaviour
         Vector2[] uv = new Vector2[vertices.Length];
         int[] triangles = new int[_raycount * 3];
 
-        vertices[0] = _origin;
+        vertices[0] = transform.InverseTransformPoint(_origin);
 
         int vertexIndex = 1;
         int triangleindex = 0;
@@ -46,7 +48,7 @@ public class FieldOfView : MonoBehaviour
             {
                 vertex = hit.point;
             }
-            vertices[vertexIndex] = vertex;
+            vertices[vertexIndex] = transform.InverseTransformPoint(vertex);
             if (i > 0)
             {
                 triangles[triangleindex] = 0;
@@ -63,6 +65,12 @@ public class FieldOfView : MonoBehaviour
         _mesh.vertices = vertices;
         _mesh.uv = uv;
         _mesh.triangles = triangles; 
+        _mesh.RecalculateBounds();
+    }
+    public void SetShape(float fov, float viewDistance)
+    {
+        _fov = fov;
+        _viewDistance = viewDistance;
     }
 
     public void SetOrigin(Vector3 origin)
@@ -76,5 +84,10 @@ public class FieldOfView : MonoBehaviour
         float n = Mathf.Atan2(aimDirection.z, aimDirection.x) * Mathf.Rad2Deg;
         if (n < 0) n += 360;
         _startingAngle = n + _fov/2;
+    }
+
+    public void ChangeMaterial(Material newMat)
+    {
+        _renderer.material = newMat;
     }
 }

@@ -13,7 +13,6 @@ public class LevelEnd : MonoBehaviour, IInteractible
 
     public void Interact(GameObject interactor)
     {
-        Debug.Log("call end");
         ExtractionReached?.Invoke();
     }
 }

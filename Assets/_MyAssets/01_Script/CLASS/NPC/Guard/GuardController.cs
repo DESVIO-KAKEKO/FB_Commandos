@@ -51,11 +51,10 @@ public class GuardController : MonoBehaviour
     [Tooltip("Temps pendant lequel le garde cherche la cible après l'avoir perdue de vue.")]
     [SerializeField] private float memoryDuration = 3.0f;
 
-    [Header("Retour de detection")]
-    [Tooltip("Changements visuels lors de la détection")]
-    [SerializeField] private Light fovLight;
-    [SerializeField] private Color baseLightColor;
-    [SerializeField] private Color alertLightColor;
+    [Header("Retour de detection")] [Tooltip("Changements visuels lors de la détection")] 
+    [SerializeField] private FieldOfView fovRepr;
+    [SerializeField] private Material baseLightColor;
+    [SerializeField] private Material alertLightColor;
 
     [Header("Événements de Combat")]
     [Tooltip("Événement déclenché à chaque coup de feu (brancher VFX/SFX/Dégâts).")]
@@ -95,11 +94,19 @@ public class GuardController : MonoBehaviour
     private void Start()
     {
         stateMachine.ChangeState(patrolState);
+        if (fovRepr != null) fovRepr.SetShape(viewAngle, viewDistance);
     }
 
     private void Update()
     {
         stateMachine.Tick();
+    }
+
+    private void LateUpdate()
+    {
+        if (fovRepr == null) return;
+        fovRepr.SetOrigin(eyesOrigin.position);
+        fovRepr.SetAimDirection(eyesOrigin.forward);
     }
 
     // =========================================================================
@@ -235,9 +242,9 @@ public class GuardController : MonoBehaviour
 
     #region Getters de configuration (Utilisés par les états)
 
-    public Light FovLight => fovLight;
-    public Color BaseLightColor => baseLightColor;
-    public Color AlertLightColor => alertLightColor;
+    public FieldOfView FovRepr => fovRepr;
+    public Material BaseLightColor => baseLightColor;
+    public Material AlertLightColor => alertLightColor;
     public Transform Target => target;
     public Vector3 LastKnownPosition => lastKnownPosition;
     public float WaypointWaitTime => waypointWaitTime;

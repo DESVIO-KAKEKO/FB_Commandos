@@ -11,7 +11,7 @@ public class GuardAlertState : GuardBaseState
     public override void Enter()
     {
         Guard.FaceTarget();
-        Guard.FovLight.color = Guard.AlertLightColor;
+        Guard.FovRepr.ChangeMaterial(Guard.AlertLightColor);
     }
 
     public override void Tick()

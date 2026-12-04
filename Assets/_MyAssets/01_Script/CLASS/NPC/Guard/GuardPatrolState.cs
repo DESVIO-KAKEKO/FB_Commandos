@@ -8,7 +8,7 @@ public class GuardPatrolState : GuardBaseState
     public override void Enter()
     {
         Guard.MoveTo(Guard.GetCurrentWaypoint().position);
-        Guard.FovLight.color = Guard.BaseLightColor;
+        Guard.FovRepr.ChangeMaterial(Guard.BaseLightColor);
     }
 
     public override void Tick()

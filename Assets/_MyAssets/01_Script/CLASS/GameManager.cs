@@ -44,4 +44,9 @@ public class GameManager : MonoBehaviour
     {
         currentState = GameState.Playing;
     }
+
+    public void Defeat()
+    {
+        currentState = GameState.Defeat;
+    }
 }

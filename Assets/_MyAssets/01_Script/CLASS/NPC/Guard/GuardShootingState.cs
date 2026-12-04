@@ -7,20 +7,21 @@ public class GuardShootingState : GuardBaseState
     public override void Enter()
     {
         Guard.MoveTo(Guard.LastKnownPosition);
-        Guard.FovLight.color = Guard.AlertLightColor;
+        Guard.FovRepr.ChangeMaterial(Guard.AlertLightColor);
     }
 
     public override void Tick()
     {
-        if(Guard.HasReachedCurrentDestination())
+        if (Guard.CanSeeTarget() || !Guard.HasLostTargetTimeout())
         {
-            if (Guard.CanSeeTarget())
+            Guard.FaceTarget();
+            Guard.MoveTo(Guard.Target.position);
+            if (Guard.IsTargetInAttackRange())
             {
-                Guard.FaceTarget();
-                Guard.MoveTo(Guard.LastKnownPosition);
+                Guard.ExecuteShoot();
             }
-            else Guard.SwitchToPatrol();
         }
+        else Guard.SwitchToPatrol();
     }
 
     public override void Exit()
